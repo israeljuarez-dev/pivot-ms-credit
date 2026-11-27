@@ -1,6 +1,10 @@
 package com.proyecto_final.ms_credit.infrastructure.adapter.in.rest.exception;
 
-import com.proyecto_final.ms_credit.domain.exception.*;
+import com.proyecto_final.ms_credit.domain.exception.CreditNotFoundException;
+import com.proyecto_final.ms_credit.domain.exception.CustomerNotFoundException;
+import com.proyecto_final.ms_credit.domain.exception.CustomerServiceUnavailableException;
+import com.proyecto_final.ms_credit.domain.exception.InvalidCreditConditionsException;
+import com.proyecto_final.ms_credit.domain.exception.MaxCreditsExceededException;
 import com.proyecto_final.ms_credit.infrastructure.adapter.in.rest.dto.response.ErrorResponseDto;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

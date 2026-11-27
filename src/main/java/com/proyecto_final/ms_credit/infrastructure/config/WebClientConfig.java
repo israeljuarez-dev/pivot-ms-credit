@@ -34,7 +34,8 @@ public class WebClientConfig {
      * @return WebClient listo para consultar clientes
      */
     @Bean
-    public WebClient customerWebClient(WebClient.Builder loadBalancedWebClientBuilder, CustomerClientProperties properties) {
+    public WebClient customerWebClient(
+            WebClient.Builder loadBalancedWebClientBuilder, CustomerClientProperties properties) {
         return loadBalancedWebClientBuilder.clone()
                 .baseUrl(properties.baseUrl())
                 .build();

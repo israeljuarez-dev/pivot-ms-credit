@@ -1,6 +1,11 @@
 package com.proyecto_final.ms_credit.infrastructure.adapter.in.rest.controller;
 
-import com.proyecto_final.ms_credit.application.port.in.use_cases.*;
+// MODIFICADO: se reemplazó el import con comodín (use_cases.*) por imports explícitos
+import com.proyecto_final.ms_credit.application.port.in.use_cases.CreateCreditUseCase;
+import com.proyecto_final.ms_credit.application.port.in.use_cases.DeleteCreditUseCase;
+import com.proyecto_final.ms_credit.application.port.in.use_cases.FindAllCreditsUseCase;
+import com.proyecto_final.ms_credit.application.port.in.use_cases.FindCreditByIdUseCase;
+import com.proyecto_final.ms_credit.application.port.in.use_cases.UpdateCreditUseCase;
 import com.proyecto_final.ms_credit.infrastructure.adapter.in.rest.dto.request.CreateCreditRequestDto;
 import com.proyecto_final.ms_credit.infrastructure.adapter.in.rest.dto.request.UpdateCreditRequestDto;
 import com.proyecto_final.ms_credit.infrastructure.adapter.in.rest.dto.response.CreditResponseDto;

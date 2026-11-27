@@ -38,14 +38,20 @@ public class CreateCreditService implements CreateCreditUseCase {
      */
     @Override
     public Single<Credit> create(CreateCreditDto createCreditDto) {
-        return Single.defer(() -> {
-                    creditRulesValidator.validateConditions(
-                            createCreditDto.type(),
-                            createCreditDto.approvedAmount(),
-                            createCreditDto.creditLimit());
-                    return customerClientPort.findCustomerById(createCreditDto.customerId());
-                })
+        return Single.defer(() -> findCustomerAfterValidatingConditions(createCreditDto))
                 .flatMap(customer -> createForCustomer(createCreditDto, customer));
+    }
+
+    /**
+     * Valida las condiciones propias del tipo de crédito y consulta el cliente en ms-customer.
+     */
+    private Single<CustomerInfoDto> findCustomerAfterValidatingConditions(CreateCreditDto createCreditDto) {
+        creditRulesValidator.validateConditions(
+                createCreditDto.type(),
+                createCreditDto.approvedAmount(),
+                createCreditDto.creditLimit());
+
+        return customerClientPort.findCustomerById(createCreditDto.customerId());
     }
 
     /**
