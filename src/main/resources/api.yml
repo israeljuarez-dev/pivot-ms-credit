@@ -57,6 +57,36 @@ paths:
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
 
+  /credits/customers/{customerId}/count:
+    get:
+      tags: [Credits]
+      summary: Count the active credits of a type that a customer has
+      description: |
+        Used by ms-account to check whether a customer already has an active credit card
+        with the bank (type=CREDIT_CARD) before opening a VIP savings or PYME checking account.
+      operationId: countActiveByCustomer
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema:
+            type: string
+          example: 6650f1c2a1b2c3d4e5f60718
+        - name: type
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/CreditTypeEnum'
+      responses:
+        '200':
+          description: Number of active credits of that type the customer has (0 if none)
+          content:
+            application/json:
+              schema:
+                type: integer
+                format: int64
+                example: 1
+
   /credits/{creditId}:
     parameters:
       - $ref: '#/components/parameters/CreditId'
